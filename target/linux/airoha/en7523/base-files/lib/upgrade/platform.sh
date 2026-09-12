@@ -85,6 +85,7 @@ platform_do_upgrade() {
   mitrastar,gpt-2742gx4x5v6 |\
   raisecom,dr5364 |\
   raisecom,dr5374 |\
+  teleq,xpon |\
   tplink,ex530v-v1 |\
   tplink,xx230v-v1)
     fit_do_upgrade "$1"
@@ -117,6 +118,7 @@ platform_check_image() {
   mitrastar,gpt-2742gx4x5v6 |\
   raisecom,dr5364 |\
   raisecom,dr5374 |\
+  teleq,xpon |\
   tplink,ex530v-v1 |\
   tplink,xx230v-v1)
     fit_check_image "$1"
