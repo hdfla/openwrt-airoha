@@ -37,3 +37,14 @@ define Device/nokia_g-1426g-c
                      ux-aot4221nk-ux3320b1-firmware
 endef
 TARGET_DEVICES += nokia_g-1426g-c
+
+define Device/sdmc_npe3036gv
+  $(Device/UBootUBI)
+  DEVICE_VENDOR := SDMC
+  DEVICE_MODEL := NPE3036GV
+  DEVICE_DTS := an7552-sdmc_npe3036gv
+  DEVICE_PACKAGES += hostapd-mbedtls wpa-supplicant-mbedtls \
+                     kmod-mt7915e kmod-mt7916-firmware airoha-an7552-mt7916-npu-firmware \
+                     airoha-en7571-firmware
+endef
+TARGET_DEVICES += sdmc_npe3036gv

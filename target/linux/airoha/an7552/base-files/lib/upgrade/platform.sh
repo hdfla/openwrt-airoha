@@ -5,6 +5,9 @@ platform_do_upgrade() {
   local board=$(board_name)
 
   case "$board" in
+  sdmc,npe3036gv)
+    fit_do_upgrade "$1"
+    ;;
   nokia,g-1426g-c)
     CI_KERNPART="kernel"
     CI_UBIPART="data"
@@ -25,6 +28,13 @@ platform_do_upgrade() {
 platform_check_image() {
   local board=$(board_name)
   [ "$#" -gt 1 ] && return 1
+
+  case "$board" in
+  sdmc,npe3036gv)
+    fit_check_image "$1"
+    return $?
+    ;;
+  esac
 
   return 0
 }
