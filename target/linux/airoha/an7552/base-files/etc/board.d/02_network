@@ -13,10 +13,13 @@ setup_interfaces()
   case "$board" in
   airoha,an7552-evb |\
   airoha,an7563-evb |\
-  nokia,g-1426g-c |\
-  sdmc,npe3036gv)
+  nokia,g-1426g-c)
     ucidef_set_interface_lan "lan1 lan2 lan3 lan4"
     ucidef_set_interface_wan "eth1" "dhcp"
+    ;;
+  sdmc,npe3036gv)
+    ucidef_set_interface_lan "lan1 lan2 lan3 lan4"
+    ucidef_set_interface_wan "pon0" "dhcp"
     ;;
   *)
     echo "Unsupported hardware. Network interfaces not initialized"

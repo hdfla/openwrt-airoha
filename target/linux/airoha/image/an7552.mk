@@ -39,7 +39,7 @@ endef
 TARGET_DEVICES += nokia_g-1426g-c
 
 define Device/sdmc_npe3036gv
-  $(Device/FitImage)
+  $(Device/UBootUBI)
   DEVICE_VENDOR := SDMC
   DEVICE_MODEL := NPE3036GV
   DEVICE_DTS := an7552-sdmc_npe3036gv

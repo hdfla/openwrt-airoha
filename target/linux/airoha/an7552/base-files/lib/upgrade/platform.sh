@@ -8,7 +8,6 @@ platform_do_upgrade() {
   sdmc,npe3036gv)
     fit_do_upgrade "$1"
     ;;
-  case "$board" in
   nokia,g-1426g-c)
     CI_KERNPART="kernel"
     CI_UBIPART="data"
