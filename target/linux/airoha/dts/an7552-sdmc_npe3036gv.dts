@@ -187,7 +187,7 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 };
 
 &pcie0_slot0 {
-	reg = <0x00000000 0 0 0 0>;
+	reg = <0x0000 0 0 0 0>;
 	#address-cells = <3>;
 	#size-cells = <2>;
 
@@ -212,6 +212,21 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 			nvmem-cells = <&macaddr 1>;
 			nvmem-cell-names = "mac-address";
 		};
+	};
+};
+
+&pcie1_slot0 {
+	reg = <0x0000 0 0 0 0>; /* HIF: DMA transport, 0x800 => 0x000 for dbdc operation over NPU */
+	#address-cells = <3>;
+	#size-cells = <2>;
+
+	mt7916@0,0 {
+		compatible = "mediatek,mt76";
+		reg = <0x0000 0 0 0 0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		airoha,npu = <&npu>;
+		airoha,eth = <&eth>;
 	};
 };
 
