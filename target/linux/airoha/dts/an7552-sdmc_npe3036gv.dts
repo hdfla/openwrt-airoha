@@ -215,7 +215,7 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 	};
 };
 
-&pcie1_slot0 {
+&pcie1_slot1 {
 	reg = <0x0000 0 0 0 0>; /* HIF: DMA transport, 0x800 => 0x000 for dbdc operation over NPU */
 	#address-cells = <3>;
 	#size-cells = <2>;
