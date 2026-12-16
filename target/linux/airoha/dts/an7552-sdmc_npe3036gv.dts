@@ -243,6 +243,8 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 
 &xpon_phy {
 	status = "okay";
+
+	airoha,rx-sd-inverted;
 };
 
 &xpon {
