@@ -187,32 +187,7 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 };
 
 &pcie0_slot0 {
-	mt7916@0,0 {
-		compatible = "mediatek,mt76";
-		reg = <0x0000 0 0 0 0>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-		nvmem-cells = <&eeprom>;
-		nvmem-cell-names = "eeprom";
-		airoha,npu = <&npu>;
-		airoha,eth = <&eth>;
-
-		band@0 {
-			reg = <0>;
-			nvmem-cells = <&macaddr 2>;
-			nvmem-cell-names = "mac-address";
-		};
-
-		band@1 {
-			reg = <1>;
-			nvmem-cells = <&macaddr 3>;
-			nvmem-cell-names = "mac-address";
-		};
-	};
-};
-
-&pcie1_slot1 {
-	reg = <0x0000 0 0 0 0>;
+	reg = <0x00000000 0 0 0 0>;
 	#address-cells = <3>;
 	#size-cells = <2>;
 
@@ -225,6 +200,18 @@ mtd2:	0x80000-        : ubi (ubootenv{1,2} + fip + art + fit)
 		nvmem-cell-names = "eeprom";
 		airoha,npu = <&npu>;
 		airoha,eth = <&eth>;
+
+		band@0 {
+			reg = <0>;
+			nvmem-cells = <&macaddr 0>;
+			nvmem-cell-names = "mac-address";
+		};
+
+		band@1 {
+			reg = <1>;
+			nvmem-cells = <&macaddr 1>;
+			nvmem-cell-names = "mac-address";
+		};
 	};
 };
 
